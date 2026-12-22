@@ -1,32 +1,5 @@
 # IKQS
 
-Iterative Krylov-based Quantum Sampling (IKQS) searches for high-quality solutions to combinatorial optimization problems without tuning circuit parameters on quantum hardware. It combines the cost Hamiltonian with a transverse field to generate Krylov states, samples candidate solutions, and uses the best solution found so far as the next reference state.
-
-On IBM quantum processors with up to 154 qubits, initializing IKQS with a classically trained IQP circuit improved solution quality under a fixed sampling budget.
+Combinatorial optimization underpins a wide range of scientific and industrial applications, yet finding high-quality solutions remains computationally challenging. Quantum computing has been explored to address these problems, but variational approaches such as the quantum approximate optimization algorithm (QAOA) face costly parameter optimization and trainability challenges. Quantum Krylov subspace methods offer a non-variational approach with rigorous convergence bounds under suitable conditions, but their direct use for combinatorial optimization is ineffective, as evolution under a diagonal cost Hamiltonian leaves computational-basis measurement probabilities unchanged. Here, we introduce Iterative Krylov-based Quantum Sampling (IKQS). By generating Krylov states with a problem-informed non-diagonal Hamiltonian and iteratively updating the reference state, IKQS biases sampling toward high-quality solutions without iterative variational parameter optimization. We derive a conditional theoretical guarantee on the probability of sampling near-optimal solutions. We further combine classically optimized instantaneous quantum polynomial-time circuits with Krylov dynamics, improving solution quality under fixed sampling budgets. Experiments on weighted MaxCut, MIS, and Max-$2$-SAT problems using IBM quantum processors with up to 154 qubits demonstrate competitive optimization performance, with IKQS outperforming the evaluated QAOA baselines in most tested settings.
 
 [**Krylov-based Quantum Sampling for Combinatorial Optimization**](https://arxiv.org/abs/2612.28270) 
-
-## Experiments
-
-Each notebook runs one weighted instance with `SEED = 0`. The paper reports averages across multiple instances.
-
-| Problem | Qubits | Methods |
-| --- | --- | --- |
-| [MaxCut](experiments/maxcut) | 16, 32, 64, 154 | Random, GW, SA, QAOA, IKQS |
-| [Maximum independent set](experiments/mis) | 16, 32, 64, 154 | Random, SA, QAOA, IKQS |
-| [Max-2-SAT](experiments/max2sat) | 118 | Random, SA, IQP, IKQS |
-
-QAOA hardware notebooks above 16 qubits are additional experiments.
-
-## Quick start
-
-From the repository root, use a Python 3.11 environment and run
-
-```bash
-python -m pip install -r requirements.txt
-python -m jupyter lab
-```
-
-Try [16-qubit MaxCut with simulated annealing](experiments/maxcut/16qubits/sa.ipynb) locally.
-
-For IKQS, IQP and QAOA, set `API_KEY` locally and specify `INSTANCE` if needed. Check the backend and shot budget before submitting IBM Quantum jobs. Clear credentials and outputs before committing.

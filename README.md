@@ -4,7 +4,7 @@ Iterative Krylov-based Quantum Sampling (IKQS) searches for high-quality solutio
 
 On IBM quantum processors with up to 154 qubits, initializing IKQS with a classically trained IQP circuit improved solution quality under a fixed sampling budget.
 
-[**Krylov-based Quantum Sampling for Combinatorial Optimization**](https://arxiv.org/abs/2612.28270) by Changjae Im and Daniel K. Park
+[**Krylov-based Quantum Sampling for Combinatorial Optimization**](https://arxiv.org/abs/2612.28270) 
 
 ## Experiments
 
